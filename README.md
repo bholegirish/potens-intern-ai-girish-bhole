@@ -1,0 +1,97 @@
+# Triage Agent with Real Tool Calling
+
+Potens IT Services — 2026 Internship Take-Home, **AI/ML role, Q2**.
+
+An agentic triage system for IT support tickets. Given free-text input (a complaint, request, or ticket), it produces a structured triage decision — `{ category, priority, next_tool, reasoning }` — by actually calling tools (a knowledge-base search, a past-tickets search, an acknowledgment drafter, and a human-escalation path), not by string-matching keywords.
+
+## Why IT support tickets
+
+I picked this domain because it has a genuinely non-trivial priority axis (a dead laptop and an active phishing click are both "urgent" in casual English but very different in practice) and because good triage depends on precedent — what happened last time this came up — which maps naturally onto "search past tickets" and "search knowledge base" as real, useful tools rather than decorative ones.
+
+## Categories and priority scheme
+
+Defined once in [`src/categories.js`](src/categories.js) and imported everywhere (system prompt, validation, tool schemas) so the model and the code can't drift apart.
+
+**Categories:** `access_account`, `hardware`, `software_application`, `network_connectivity`, `security_incident`, `general_inquiry`
+
+**Priority:**
+- **P0 — Critical:** active security incidents, outages affecting many users, full stoppage of a business-critical function. Minutes, not hours.
+- **P1 — High:** a single user fully blocked from doing their job (can't log in, dead hardware, VPN down for a remote-only worker).
+- **P2 — Normal:** everything else — minor bugs, general questions, feature requests.
+
+## Tools (real functions, not string matching)
+
+| Tool | File | What it actually does |
+|---|---|---|
+| `lookup_knowledge_base` | [`src/tools/lookupKnowledgeBase.js`](src/tools/lookupKnowledgeBase.js) | Keyword-overlap search over a static 18-article KB ([`src/data/knowledgeBase.json`](src/data/knowledgeBase.json)), returns top matches with a solution. |
+| `search_similar_tickets` | [`src/tools/searchSimilarTickets.js`](src/tools/searchSimilarTickets.js) | Same approach over 15 historical resolved tickets ([`src/data/pastTickets.json`](src/data/pastTickets.json)), returns resolution + time-to-resolve. |
+| `draft_acknowledgment` | [`src/tools/draftAcknowledgment.js`](src/tools/draftAcknowledgment.js) | Deterministic template that produces a reply to the ticket submitter, given the agent's own category/priority decision. Intentionally *not* another LLM call — it should faithfully reflect what the agent already decided. |
+| `escalate_to_human` | [`src/tools/escalateToHuman.js`](src/tools/escalateToHuman.js) | *(stretch)* Appends a durable JSONL record simulating a page to a human reviewer. Used when the agent isn't confident. |
+
+Each tool exports both its OpenAI-style function-calling schema and its implementation side by side, wired together in [`src/tools/index.js`](src/tools/index.js).
+
+## The agent loop
+
+[`src/agent/triageAgent.js`](src/agent/triageAgent.js) runs a real tool-calling loop against Groq's OpenAI-compatible chat completions API (`llama-3.3-70b-versatile` by default):
+
+1. System prompt ([`src/agent/systemPrompt.js`](src/agent/systemPrompt.js)) states the categories, priority scheme, and requires the model to explain *why* before every tool call.
+2. The model calls tools (`tool_choice: "auto"`); each call and its result is executed for real and appended to a `trace` array.
+3. When the model has enough information, it emits a final JSON object matching `{ category, priority, next_tool, reasoning, confidence }`, validated against the category/priority/tool enums before being returned.
+4. If the ticket is ambiguous, the system prompt instructs the model to call `escalate_to_human` instead of guessing.
+
+**The full reasoning trace is always returned**, not just the final decision — every tool call, its arguments, its result, and any intermediate model commentary is in the `trace` array of the API response, so a reviewer can see exactly how the agent got there.
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env
+# edit .env and set GROQ_API_KEY (https://console.groq.com)
+npm start          # starts the API on http://localhost:4000
+```
+
+```bash
+curl -X POST http://localhost:4000/triage \
+  -H "Content-Type: application/json" \
+  -d '{"text": "My laptop is completely dead, no lights at all.", "metadata": {"department": "Engineering"}}'
+```
+
+`TRIAGE_API_KEY` in `.env` gates the endpoint via an `x-api-key` header; leave it unset to disable auth for local testing.
+
+## Examples
+
+```bash
+npm run examples
+```
+
+Runs all 12 tickets in [`examples/inputs.json`](examples/inputs.json) through the live agent and writes one JSON file per ticket (input + full output + trace) to `examples/outputs/`, plus a `_summary.json` roll-up. The set intentionally includes: a time-pressured lockout, a dead laptop, a floor-wide outage, a phishing report, a live malware incident, two low-urgency asks, a flaky VPN, a license false-positive, one deliberately vague ticket (to exercise the escalation path), a recurring printer jam, and an MFA-plus-lost-phone edge case.
+
+## Baseline comparison (stretch)
+
+```bash
+npm run baseline
+```
+
+Runs the same 12 examples through [`src/agent/baselineClassifier.js`](src/agent/baselineClassifier.js) — a single prompt, single completion, **no tools, no KB, no ticket history** — and reports category/priority agreement against the tool-calling agent in `examples/outputs/_baseline_comparison.json`. This is meant to make visible what real tool calling buys you versus a prompt that just guesses from the categories list.
+
+## Design decisions
+
+- **Groq over other free-tier providers:** fast enough that the tool-calling loop (up to 6 round trips) stays interactive, and its API is OpenAI-compatible so the same code would port to OpenAI/other providers with a client swap.
+- **Deterministic tool implementations:** all four tools are plain functions over static JSON, not LLM calls wrapped in a tool costume. This keeps the agent's tool-calling behavior testable and the KB/ticket search results reproducible.
+- **`reasoning` field vs. full `trace`:** the four required output fields stay flat and simple for a consumer that only wants the decision, while the full step-by-step trace (thoughts, tool calls, tool results) is additive on the same response — nothing is hidden, but nothing required is buried in it either.
+- **Validation, not trust:** the agent's final JSON is checked against the actual category/priority/tool enums before being returned; an invalid response is a thrown error, not a silently wrong answer.
+
+## What's unfinished / what I'd build next
+
+- No persistence beyond the escalation log — a real system would write triaged tickets to a database, not return them and forget them.
+- No retries/backoff on Groq API failures (rate limits, transient errors) — currently a single attempt per completion call.
+- No reranking or embedding-based search in the KB/ticket tools — keyword overlap is enough to demonstrate real tool calling in 24 hours, but a production version should use embeddings for recall on paraphrased tickets.
+- The Streamlit tree-visualization stretch goal was not attempted — the `trace` array is fully present in the API response, but there's no UI rendering it as a tree.
+- Confidence-based escalation is prompted for, not enforced in code — the model decides whether to escalate; a stricter version would force escalation below a hard-coded confidence threshold regardless of what the model chooses.
+
+## AI Use Log
+
+*(To be filled in honestly by the author before submission — list every AI tool used, an approximate token/message count, and what it was used for. Example format below.)*
+
+- **Claude Code** — ~<!-- fill in --> messages. Used for: initial project scaffolding, tool/agent architecture, mock KB and ticket data generation, README drafting.
+- **<!-- any other tool -->** — <!-- count --> . Used for: <!-- what -->
