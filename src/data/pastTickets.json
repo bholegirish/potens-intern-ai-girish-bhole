@@ -1,0 +1,107 @@
+[
+  {
+    "id": "t-1001",
+    "category": "access_account",
+    "summary": "User locked out after too many failed login attempts before a client demo.",
+    "resolution": "Manually unlocked the account in IAM console and forced a password reset.",
+    "resolved_in_minutes": 12
+  },
+  {
+    "id": "t-1002",
+    "category": "access_account",
+    "summary": "Contractor needed temporary access to the shared drive for a two-week project.",
+    "resolution": "Granted time-boxed access with auto-expiry, approved by project lead.",
+    "resolved_in_minutes": 45
+  },
+  {
+    "id": "t-1003",
+    "category": "hardware",
+    "summary": "Laptop screen flickering intermittently during video calls.",
+    "resolution": "Updated graphics driver; flickering stopped. Monitored for a week with no recurrence.",
+    "resolved_in_minutes": 90
+  },
+  {
+    "id": "t-1004",
+    "category": "hardware",
+    "summary": "Laptop completely dead, no lights, no response to charger.",
+    "resolution": "Confirmed hardware failure, issued loaner same day, opened RMA with vendor.",
+    "resolved_in_minutes": 30
+  },
+  {
+    "id": "t-1005",
+    "category": "software_application",
+    "summary": "CRM desktop app crashing every time a report is exported.",
+    "resolution": "Cleared local cache and reinstalled; vendor later shipped a patch for the export bug.",
+    "resolved_in_minutes": 120
+  },
+  {
+    "id": "t-1006",
+    "category": "software_application",
+    "summary": "Design software showing 'trial expired' even though team has a paid license.",
+    "resolution": "Reassigned an unused seat from the license pool; user was back up within the hour.",
+    "resolved_in_minutes": 40
+  },
+  {
+    "id": "t-1007",
+    "category": "network_connectivity",
+    "summary": "Entire third floor lost Wi-Fi during a board meeting.",
+    "resolution": "Access point had crashed; network engineering rebooted it remotely, restored within 8 minutes.",
+    "resolved_in_minutes": 8
+  },
+  {
+    "id": "t-1008",
+    "category": "network_connectivity",
+    "summary": "Remote employee's VPN kept dropping every few minutes.",
+    "resolution": "Client certificate had expired; reissued certificate and reconnect was stable.",
+    "resolved_in_minutes": 60
+  },
+  {
+    "id": "t-1009",
+    "category": "security_incident",
+    "summary": "Employee reported clicking a link in an email that looked like it was from payroll.",
+    "resolution": "Quarantined the email org-wide, forced password reset and session revoke for the employee, no evidence of further compromise.",
+    "resolved_in_minutes": 25
+  },
+  {
+    "id": "t-1010",
+    "category": "security_incident",
+    "summary": "Antivirus flagged a workstation for ransomware-like file encryption behavior.",
+    "resolution": "Isolated the device from the network immediately, security team confirmed and wiped/reimaged the machine.",
+    "resolved_in_minutes": 15
+  },
+  {
+    "id": "t-1011",
+    "category": "general_inquiry",
+    "summary": "New hire asked how to set up corporate email on a personal phone.",
+    "resolution": "Shared the mobile setup guide link; no further action needed.",
+    "resolved_in_minutes": 5
+  },
+  {
+    "id": "t-1012",
+    "category": "general_inquiry",
+    "summary": "Team lead requested a new field be added to the internal timesheet tool.",
+    "resolution": "Logged as a feature request in the product backlog for prioritization.",
+    "resolved_in_minutes": 10
+  },
+  {
+    "id": "t-1013",
+    "category": "hardware",
+    "summary": "Printer on the 2nd floor jamming on every print job for a week.",
+    "resolution": "Cleared paper jam, cleaned rollers; recurring issue meant technician replaced the feed unit.",
+    "resolved_in_minutes": 75
+  },
+  {
+    "id": "t-1014",
+    "category": "network_connectivity",
+    "summary": "Multiple users across departments reporting slow internet since morning.",
+    "resolution": "Identified a scheduled backup job saturating bandwidth; rescheduled to off-hours.",
+    "resolved_in_minutes": 50
+  },
+  {
+    "id": "t-1015",
+    "category": "access_account",
+    "summary": "User lost their phone with the authenticator app and couldn't complete MFA.",
+    "resolution": "Verified identity via backup email, issued temporary bypass code, user re-enrolled a new device.",
+    "resolved_in_minutes": 20
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "kb-001",
+    "category": "access_account",
+    "title": "Reset a forgotten password",
+    "keywords": ["password", "forgot", "reset", "locked out", "cant login", "can't log in"],
+    "solution": "Direct the user to the self-service portal at /reset-password. If the account is locked after 5 failed attempts, an admin must unlock it manually in the IAM console before a reset link will send."
+  },
+  {
+    "id": "kb-002",
+    "category": "access_account",
+    "title": "MFA device lost or not receiving codes",
+    "keywords": ["mfa", "2fa", "authenticator", "otp", "verification code", "lost phone"],
+    "solution": "Verify identity via backup email, then issue a temporary MFA bypass code valid for 15 minutes and require the user to re-enroll a device immediately after login."
+  },
+  {
+    "id": "kb-003",
+    "category": "access_account",
+    "title": "New employee needs system access",
+    "keywords": ["new hire", "access request", "permission", "onboarding", "grant access"],
+    "solution": "Route to the access-request form; approval requires the requester's manager to sign off before provisioning."
+  },
+  {
+    "id": "kb-004",
+    "category": "hardware",
+    "title": "Laptop won't power on",
+    "keywords": ["laptop", "wont turn on", "won't turn on", "dead", "no power", "black screen"],
+    "solution": "Ask the user to try a different power outlet and hold the power button for 15 seconds. If still dead, this is a hardware failure — dispatch a loaner laptop and open an RMA."
+  },
+  {
+    "id": "kb-005",
+    "category": "hardware",
+    "title": "Printer not responding",
+    "keywords": ["printer", "not printing", "offline", "paper jam"],
+    "solution": "Check the printer queue for stuck jobs and clear them. If the printer shows offline on the network, restart the print spooler service on the affected workstation."
+  },
+  {
+    "id": "kb-006",
+    "category": "hardware",
+    "title": "External monitor not detected",
+    "keywords": ["monitor", "external display", "no signal", "second screen"],
+    "solution": "Confirm the cable and port (HDMI/USB-C). Re-seat the connection and toggle display detection in display settings. Swap cable if issue persists."
+  },
+  {
+    "id": "kb-007",
+    "category": "software_application",
+    "title": "Application crashes on launch",
+    "keywords": ["crash", "crashes", "app wont open", "keeps closing", "not responding"],
+    "solution": "Clear the app's local cache directory and reinstall the latest version. If it still crashes, collect a crash log and escalate to the application vendor."
+  },
+  {
+    "id": "kb-008",
+    "category": "software_application",
+    "title": "Software license expired",
+    "keywords": ["license expired", "trial ended", "activation", "license key"],
+    "solution": "Check the license management console for available seats and reassign one, or purchase an additional seat if the pool is exhausted."
+  },
+  {
+    "id": "kb-009",
+    "category": "software_application",
+    "title": "Need a new application installed",
+    "keywords": ["install", "need software", "request app", "new tool"],
+    "solution": "Confirm the app is on the approved software list. If approved, push via the software deployment tool; if not, route to IT procurement for review."
+  },
+  {
+    "id": "kb-010",
+    "category": "network_connectivity",
+    "title": "VPN fails to connect",
+    "keywords": ["vpn", "cant connect", "can't connect", "remote access", "tunnel failed"],
+    "solution": "Check VPN gateway status page first for a known outage. If gateway is healthy, have the user clear cached credentials and reconnect; certificate renewal may be needed."
+  },
+  {
+    "id": "kb-011",
+    "category": "network_connectivity",
+    "title": "Office Wi-Fi is down",
+    "keywords": ["wifi", "wi-fi", "no internet", "network down", "cant connect to network"],
+    "solution": "Check whether the outage is building-wide via the network monitoring dashboard. If widespread, this is a P0 and network engineering should be paged directly."
+  },
+  {
+    "id": "kb-012",
+    "category": "network_connectivity",
+    "title": "Slow internet / high latency",
+    "keywords": ["slow internet", "latency", "lagging", "buffering"],
+    "solution": "Run a speed test and check for bandwidth-heavy processes (backups, large downloads). Escalate to ISP only if internal network checks out clean."
+  },
+  {
+    "id": "kb-013",
+    "category": "security_incident",
+    "title": "Suspected phishing email",
+    "keywords": ["phishing", "suspicious email", "spoofed", "fake email", "scam email"],
+    "solution": "Do not click any links. Quarantine the message across all mailboxes it was sent to, block the sender domain, and notify security if any recipient clicked the link or entered credentials."
+  },
+  {
+    "id": "kb-014",
+    "category": "security_incident",
+    "title": "Possible malware infection",
+    "keywords": ["malware", "virus", "ransomware", "popup ads", "machine acting strange"],
+    "solution": "Immediately disconnect the device from the network (do not power off, to preserve forensic state), and hand off to the security team for isolation and scanning."
+  },
+  {
+    "id": "kb-015",
+    "category": "security_incident",
+    "title": "Unauthorized access or data exposure",
+    "keywords": ["unauthorized access", "data leak", "breach", "exposed data", "someone logged into my account"],
+    "solution": "Immediately force a password reset and revoke active sessions, then escalate to the security team for a full access-log review."
+  },
+  {
+    "id": "kb-016",
+    "category": "general_inquiry",
+    "title": "How to set up email on a mobile device",
+    "keywords": ["mobile email", "setup phone", "outlook mobile", "email on phone"],
+    "solution": "Point the user to the mobile setup guide on the intranet; most modern phones auto-configure via the corporate email account profile."
+  },
+  {
+    "id": "kb-017",
+    "category": "general_inquiry",
+    "title": "Feature request for internal tool",
+    "keywords": ["feature request", "suggestion", "would be nice", "can we add"],
+    "solution": "Log the request in the product backlog with the requester's name and business justification; no immediate action required."
+  },
+  {
+    "id": "kb-018",
+    "category": "general_inquiry",
+    "title": "How to book a meeting room",
+    "keywords": ["book room", "meeting room", "conference room", "reserve room"],
+    "solution": "Direct the user to the room-booking calendar add-in; no ticket action needed beyond a pointer to documentation."
+  }
+]
