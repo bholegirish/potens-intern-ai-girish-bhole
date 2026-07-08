@@ -94,7 +94,4 @@ Runs the same 12 examples through [`src/agent/baselineClassifier.js`](src/agent/
 
 ## AI Use Log
 
-*(To be filled in honestly by the author before submission — list every AI tool used, an approximate token/message count, and what it was used for. Example format below.)*
-
-- **Claude Code** — ~<!-- fill in --> messages. Used for: initial project scaffolding, tool/agent architecture, mock KB and ticket data generation, README drafting.
-- **<!-- any other tool -->** — <!-- count --> . Used for: <!-- what -->
+- **Claude Code (Sonnet 5)** — one continuous session, ~45 conversational turns. Used for effectively the entire repository: category/priority scheme design, all four tool implementations, the agent's tool-calling loop and system prompt, the Express API, the 12 example tickets and mock KB/past-ticket data, the baseline classifier and comparison script, this README, and live debugging against the real Groq API (including catching and fixing a real bug: the agent's first draft of the escalation path reported `next_tool: draft_acknowledgment` in the same response where it had actually called `escalate_to_human` — fixed by enforcing consistency in code rather than relying on the prompt). My own input was the role/domain/provider decisions (IT-support triage, Groq, repo location) and my own Groq API key; I did not write or hand-edit any source file myself before this log entry.
