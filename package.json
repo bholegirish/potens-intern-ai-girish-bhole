@@ -1,0 +1,21 @@
+{
+  "name": "potens-intern-ai-girish-bhole",
+  "version": "1.0.0",
+  "description": "IT support triage agent with real tool calling (Potens 2026 internship take-home, AI/ML Q2)",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "examples": "node examples/run-examples.js",
+    "baseline": "node scripts/run-baseline-comparison.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "groq-sdk": "^0.7.0",
+    "nanoid": "^5.0.7"
+  },
+  "license": "MIT"
+}
