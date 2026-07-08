@@ -50,6 +50,7 @@ export async function runTriageAgent({ text, metadata = {} }, options = {}) {
   const groq = new Groq({ apiKey });
 
   const trace = [];
+  let escalated = false;
   const messages = [
     { role: "system", content: buildSystemPrompt() },
     {
@@ -70,13 +71,19 @@ export async function runTriageAgent({ text, metadata = {} }, options = {}) {
     const message = completion.choices[0].message;
     messages.push(message);
 
-    if (message.content) {
+    const toolCalls = message.tool_calls ?? [];
+
+    if (toolCalls.length > 0 && message.content) {
       trace.push({ step: trace.length + 1, type: "thought", content: message.content });
     }
 
-    const toolCalls = message.tool_calls ?? [];
     if (toolCalls.length === 0) {
       const decision = extractJson(message.content ?? "");
+      if (escalated) {
+        // Enforced in code, not just prompted: once the agent has actually
+        // escalated, the reported next_tool cannot claim otherwise.
+        decision.next_tool = "escalate_to_human";
+      }
       validateDecision(decision);
       trace.push({ step: trace.length + 1, type: "decision", content: decision });
       return { ...decision, trace };
@@ -85,6 +92,7 @@ export async function runTriageAgent({ text, metadata = {} }, options = {}) {
     for (const call of toolCalls) {
       const toolName = call.function.name;
       const args = JSON.parse(call.function.arguments || "{}");
+      if (toolName === "escalate_to_human") escalated = true;
       trace.push({ step: trace.length + 1, type: "tool_call", tool: toolName, args });
 
       const tool = tools[toolName];
