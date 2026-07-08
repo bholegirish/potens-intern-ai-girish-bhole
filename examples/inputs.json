@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ex-01",
+    "text": "I can't log into my email this morning, it says my account is locked after too many failed attempts. I have a client call in 10 minutes!",
+    "metadata": { "department": "Sales", "submitted_at": "2026-07-08T08:50:00Z" }
+  },
+  {
+    "id": "ex-02",
+    "text": "My laptop is completely dead. No lights, no fan noise, tried a different charger, nothing happens.",
+    "metadata": { "department": "Engineering" }
+  },
+  {
+    "id": "ex-03",
+    "text": "The whole 3rd floor just lost wifi, at least 20 of us can't get online right now.",
+    "metadata": { "department": "Operations", "location": "Floor 3" }
+  },
+  {
+    "id": "ex-04",
+    "text": "I got an email that looks like it's from our payroll provider asking me to confirm my bank details by clicking a link. Something feels off about it.",
+    "metadata": { "department": "Finance" }
+  },
+  {
+    "id": "ex-05",
+    "text": "Antivirus just popped up saying it detected ransomware-like behavior on my machine and my files look like they're being renamed with weird extensions.",
+    "metadata": { "department": "HR" }
+  },
+  {
+    "id": "ex-06",
+    "text": "Could someone help me figure out how to set up my work email on my personal iPhone? Not urgent, whenever you get a chance.",
+    "metadata": { "department": "Marketing" }
+  },
+  {
+    "id": "ex-07",
+    "text": "It would be really nice if the internal timesheet tool let us add a notes field to each entry. Just a suggestion for a future update.",
+    "metadata": { "department": "Finance" }
+  },
+  {
+    "id": "ex-08",
+    "text": "My VPN keeps disconnecting every 5-10 minutes while I'm working from home, it's been happening all week and it's making it hard to get anything done.",
+    "metadata": { "department": "Engineering", "remote": true }
+  },
+  {
+    "id": "ex-09",
+    "text": "The design app is telling me my license expired but I know our team has a paid subscription, I really need this for a deadline today.",
+    "metadata": { "department": "Design" }
+  },
+  {
+    "id": "ex-10",
+    "text": "something is wrong with the thing, it doesn't work like before",
+    "metadata": {}
+  },
+  {
+    "id": "ex-11",
+    "text": "Our print job queue on the 2nd floor printer has been jamming constantly for the past week, technicians have looked at it twice already but it keeps happening.",
+    "metadata": { "department": "Operations", "location": "Floor 2" }
+  },
+  {
+    "id": "ex-12",
+    "text": "I lost my phone yesterday and it had my authenticator app on it, now I can't get past the MFA prompt to log into anything, including to report the phone lost through the portal.",
+    "metadata": { "department": "Legal" }
+  }
+]
