@@ -1,0 +1,94 @@
+{
+  "input": {
+    "id": "ex-07",
+    "text": "It would be really nice if the internal timesheet tool let us add a notes field to each entry. Just a suggestion for a future update.",
+    "metadata": {
+      "department": "Finance"
+    }
+  },
+  "output": {
+    "category": "software_application",
+    "priority": "P2",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The ticket is a feature request for the internal timesheet tool, which falls under the software_application category. The lookup_knowledge_base and search_similar_tickets results did not provide a direct solution, but they helped to confirm that this is not a critical issue. The ticket is not urgent and does not block the user's work, so it is assigned a normal priority (P2). The draft_acknowledgment tool will be used to send a response to the user acknowledging their request and providing a summary of the ticket.",
+    "confidence": 0.8,
+    "trace": [
+      {
+        "step": 1,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "software_application",
+          "query": "internal timesheet tool feature request"
+        }
+      },
+      {
+        "step": 2,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "internal timesheet tool feature request",
+          "category": "software_application",
+          "matches": [
+            {
+              "id": "kb-009",
+              "title": "Need a new application installed",
+              "category": "software_application",
+              "solution": "Confirm the app is on the approved software list. If approved, push via the software deployment tool; if not, route to IT procurement for review.",
+              "relevance": 2
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "software_application",
+          "description": "request for new feature in internal timesheet tool"
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "request for new feature in internal timesheet tool",
+          "category": "software_application",
+          "matches": [
+            {
+              "id": "t-1005",
+              "category": "software_application",
+              "summary": "CRM desktop app crashing every time a report is exported.",
+              "resolution": "Cleared local cache and reinstalled; vendor later shipped a patch for the export bug.",
+              "resolved_in_minutes": 120,
+              "relevance": 1
+            },
+            {
+              "id": "t-1006",
+              "category": "software_application",
+              "summary": "Design software showing 'trial expired' even though team has a paid license.",
+              "resolution": "Reassigned an unused seat from the license pool; user was back up within the hour.",
+              "resolved_in_minutes": 40,
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 5,
+        "type": "decision",
+        "content": {
+          "category": "software_application",
+          "priority": "P2",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The ticket is a feature request for the internal timesheet tool, which falls under the software_application category. The lookup_knowledge_base and search_similar_tickets results did not provide a direct solution, but they helped to confirm that this is not a critical issue. The ticket is not urgent and does not block the user's work, so it is assigned a normal priority (P2). The draft_acknowledgment tool will be used to send a response to the user acknowledging their request and providing a summary of the ticket.",
+          "confidence": 0.8
+        }
+      }
+    ]
+  }
+}

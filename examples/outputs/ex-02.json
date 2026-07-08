@@ -1,0 +1,120 @@
+{
+  "input": {
+    "id": "ex-02",
+    "text": "My laptop is completely dead. No lights, no fan noise, tried a different charger, nothing happens.",
+    "metadata": {
+      "department": "Engineering"
+    }
+  },
+  "output": {
+    "category": "hardware",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The laptop is completely dead with no signs of life, and trying a different charger did not help. Based on the knowledge base and similar tickets, this suggests a hardware failure. The user needs a working laptop to perform their job, so this is a high-priority issue. A loaner laptop should be dispatched, and an RMA should be opened with the vendor.",
+    "confidence": 0.9,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I am calling the lookup_knowledge_base function to search for known issues related to laptops that are completely dead and unresponsive, in order to inform my category and priority decision.\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "hardware",
+          "query": "laptop completely dead"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "laptop completely dead",
+          "category": "hardware",
+          "matches": [
+            {
+              "id": "kb-004",
+              "title": "Laptop won't power on",
+              "category": "hardware",
+              "solution": "Ask the user to try a different power outlet and hold the power button for 15 seconds. If still dead, this is a hardware failure — dispatch a loaner laptop and open an RMA.",
+              "relevance": 2
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "hardware",
+          "description": "laptop completely dead"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "laptop completely dead",
+          "category": "hardware",
+          "matches": [
+            {
+              "id": "t-1004",
+              "category": "hardware",
+              "summary": "Laptop completely dead, no lights, no response to charger.",
+              "resolution": "Confirmed hardware failure, issued loaner same day, opened RMA with vendor.",
+              "resolved_in_minutes": 30,
+              "relevance": 3
+            },
+            {
+              "id": "t-1003",
+              "category": "hardware",
+              "summary": "Laptop screen flickering intermittently during video calls.",
+              "resolution": "Updated graphics driver; flickering stopped. Monitored for a week with no recurrence.",
+              "resolved_in_minutes": 90,
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 6,
+        "type": "tool_call",
+        "tool": "draft_acknowledgment",
+        "args": {
+          "category": "hardware",
+          "priority": "P1",
+          "summary": "Dead laptop",
+          "userName": ""
+        }
+      },
+      {
+        "step": 7,
+        "type": "tool_result",
+        "tool": "draft_acknowledgment",
+        "result": {
+          "category": "hardware",
+          "priority": "P1",
+          "message": "Hi,\n\nThanks for reaching out. We've logged your issue (\"Dead laptop\") under Hardware with High priority, and our team will follow up within the next few hours.\n\nWe'll keep you posted on progress. Reply to this message if anything changes on your end.\n\n— IT Support"
+        }
+      },
+      {
+        "step": 8,
+        "type": "decision",
+        "content": {
+          "category": "hardware",
+          "priority": "P1",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The laptop is completely dead with no signs of life, and trying a different charger did not help. Based on the knowledge base and similar tickets, this suggests a hardware failure. The user needs a working laptop to perform their job, so this is a high-priority issue. A loaner laptop should be dispatched, and an RMA should be opened with the vendor.",
+          "confidence": 0.9
+        }
+      }
+    ]
+  }
+}

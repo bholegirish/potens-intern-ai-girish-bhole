@@ -1,0 +1,92 @@
+{
+  "input": {
+    "id": "ex-11",
+    "text": "Our print job queue on the 2nd floor printer has been jamming constantly for the past week, technicians have looked at it twice already but it keeps happening.",
+    "metadata": {
+      "department": "Operations",
+      "location": "Floor 2"
+    }
+  },
+  "output": {
+    "category": "hardware",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The printer on the 2nd floor has been jamming constantly for the past week, despite technicians looking at it twice already. Based on the lookup_knowledge_base results, the issue could be due to stuck jobs in the printer queue or the printer being offline on the network. However, the search_similar_tickets results show a similar issue was resolved by clearing the paper jam, cleaning the rollers, and eventually replacing the feed unit. Given the recurring nature of the issue and the impact on the Operations department, I've categorized this as a hardware issue and assigned a priority of P1, as it's blocking the team's ability to print. I'm confident in my decision, with a confidence level of 0.8, but will draft an acknowledgment message to send to the ticket submitter.",
+    "confidence": 0.8,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I am calling lookup_knowledge_base to find known issues related to printer jamming and see if there are any standard solutions that can be applied to this problem.\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "hardware",
+          "query": "printer jamming"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "printer jamming",
+          "category": "hardware",
+          "matches": [
+            {
+              "id": "kb-005",
+              "title": "Printer not responding",
+              "category": "hardware",
+              "solution": "Check the printer queue for stuck jobs and clear them. If the printer shows offline on the network, restart the print spooler service on the affected workstation.",
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "hardware",
+          "description": "printer jamming"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "printer jamming",
+          "category": "hardware",
+          "matches": [
+            {
+              "id": "t-1013",
+              "category": "hardware",
+              "summary": "Printer on the 2nd floor jamming on every print job for a week.",
+              "resolution": "Cleared paper jam, cleaned rollers; recurring issue meant technician replaced the feed unit.",
+              "resolved_in_minutes": 75,
+              "relevance": 2
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 6,
+        "type": "decision",
+        "content": {
+          "category": "hardware",
+          "priority": "P1",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The printer on the 2nd floor has been jamming constantly for the past week, despite technicians looking at it twice already. Based on the lookup_knowledge_base results, the issue could be due to stuck jobs in the printer queue or the printer being offline on the network. However, the search_similar_tickets results show a similar issue was resolved by clearing the paper jam, cleaning the rollers, and eventually replacing the feed unit. Given the recurring nature of the issue and the impact on the Operations department, I've categorized this as a hardware issue and assigned a priority of P1, as it's blocking the team's ability to print. I'm confident in my decision, with a confidence level of 0.8, but will draft an acknowledgment message to send to the ticket submitter.",
+          "confidence": 0.8
+        }
+      }
+    ]
+  }
+}

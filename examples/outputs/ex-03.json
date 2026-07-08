@@ -1,0 +1,94 @@
+{
+  "input": {
+    "id": "ex-03",
+    "text": "The whole 3rd floor just lost wifi, at least 20 of us can't get online right now.",
+    "metadata": {
+      "department": "Operations",
+      "location": "Floor 3"
+    }
+  },
+  "output": {
+    "category": "network_connectivity",
+    "priority": "P0",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The ticket reports a wifi outage affecting at least 20 people on the 3rd floor. The lookup_knowledge_base results suggest checking the network monitoring dashboard for a building-wide outage, which would classify this as a P0 incident. The search_similar_tickets results show a similar incident where the entire third floor lost Wi-Fi, which was resolved by rebooting an access point. Given the impact on multiple users and potential business-critical functions, this incident is classified as P0. The confidence level is high due to the clear and specific nature of the issue and the relevant knowledge base and similar ticket results.",
+    "confidence": 0.9,
+    "trace": [
+      {
+        "step": 1,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "network_connectivity",
+          "query": "wifi outage on 3rd floor"
+        }
+      },
+      {
+        "step": 2,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "wifi outage on 3rd floor",
+          "category": "network_connectivity",
+          "matches": [
+            {
+              "id": "kb-011",
+              "title": "Office Wi-Fi is down",
+              "category": "network_connectivity",
+              "solution": "Check whether the outage is building-wide via the network monitoring dashboard. If widespread, this is a P0 and network engineering should be paged directly.",
+              "relevance": 2
+            },
+            {
+              "id": "kb-010",
+              "title": "VPN fails to connect",
+              "category": "network_connectivity",
+              "solution": "Check VPN gateway status page first for a known outage. If gateway is healthy, have the user clear cached credentials and reconnect; certificate renewal may be needed.",
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "network_connectivity",
+          "description": "wifi outage on 3rd floor"
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "wifi outage on 3rd floor",
+          "category": "network_connectivity",
+          "matches": [
+            {
+              "id": "t-1007",
+              "category": "network_connectivity",
+              "summary": "Entire third floor lost Wi-Fi during a board meeting.",
+              "resolution": "Access point had crashed; network engineering rebooted it remotely, restored within 8 minutes.",
+              "resolved_in_minutes": 8,
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 5,
+        "type": "decision",
+        "content": {
+          "category": "network_connectivity",
+          "priority": "P0",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The ticket reports a wifi outage affecting at least 20 people on the 3rd floor. The lookup_knowledge_base results suggest checking the network monitoring dashboard for a building-wide outage, which would classify this as a P0 incident. The search_similar_tickets results show a similar incident where the entire third floor lost Wi-Fi, which was resolved by rebooting an access point. Given the impact on multiple users and potential business-critical functions, this incident is classified as P0. The confidence level is high due to the clear and specific nature of the issue and the relevant knowledge base and similar ticket results.",
+          "confidence": 0.9
+        }
+      }
+    ]
+  }
+}

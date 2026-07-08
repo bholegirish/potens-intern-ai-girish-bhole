@@ -1,0 +1,92 @@
+{
+  "input": {
+    "id": "ex-08",
+    "text": "My VPN keeps disconnecting every 5-10 minutes while I'm working from home, it's been happening all week and it's making it hard to get anything done.",
+    "metadata": {
+      "department": "Engineering",
+      "remote": true
+    }
+  },
+  "output": {
+    "category": "network_connectivity",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The ticket describes a VPN disconnection issue that is significantly impacting the user's ability to work, which aligns with a P1 priority. The search_similar_tickets and lookup_knowledge_base results both suggest that the issue may be related to certificate expiration or other common VPN connectivity problems, but given the specific details of the ticket and the impact on the user, drafting an acknowledgment is the appropriate next step to ensure the user is informed and to gather any additional necessary information.",
+    "confidence": 0.8,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I'm calling search_similar_tickets because the ticket describes a specific, recurring issue with VPN disconnections that could be related to similar past incidents.\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "network_connectivity",
+          "description": "VPN disconnects every 5-10 minutes while working from home"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "VPN disconnects every 5-10 minutes while working from home",
+          "category": "network_connectivity",
+          "matches": [
+            {
+              "id": "t-1008",
+              "category": "network_connectivity",
+              "summary": "Remote employee's VPN kept dropping every few minutes.",
+              "resolution": "Client certificate had expired; reissued certificate and reconnect was stable.",
+              "resolved_in_minutes": 60,
+              "relevance": 3
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "network_connectivity",
+          "query": "VPN disconnects every 5-10 minutes"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "VPN disconnects every 5-10 minutes",
+          "category": "network_connectivity",
+          "matches": [
+            {
+              "id": "kb-010",
+              "title": "VPN fails to connect",
+              "category": "network_connectivity",
+              "solution": "Check VPN gateway status page first for a known outage. If gateway is healthy, have the user clear cached credentials and reconnect; certificate renewal may be needed.",
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 6,
+        "type": "decision",
+        "content": {
+          "category": "network_connectivity",
+          "priority": "P1",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The ticket describes a VPN disconnection issue that is significantly impacting the user's ability to work, which aligns with a P1 priority. The search_similar_tickets and lookup_knowledge_base results both suggest that the issue may be related to certificate expiration or other common VPN connectivity problems, but given the specific details of the ticket and the impact on the user, drafting an acknowledgment is the appropriate next step to ensure the user is informed and to gather any additional necessary information.",
+          "confidence": 0.8
+        }
+      }
+    ]
+  }
+}

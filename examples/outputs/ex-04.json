@@ -1,0 +1,91 @@
+{
+  "input": {
+    "id": "ex-04",
+    "text": "I got an email that looks like it's from our payroll provider asking me to confirm my bank details by clicking a link. Something feels off about it.",
+    "metadata": {
+      "department": "Finance"
+    }
+  },
+  "output": {
+    "category": "security_incident",
+    "priority": "P0",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The ticket describes a suspected phishing email that appears to be from the payroll provider, which is a critical security incident. The lookup_knowledge_base and search_similar_tickets results confirm that this is a known issue and provide guidance on how to handle it. Given the potential risk to the organization, this incident should be treated as a P0 priority. The employee's department is Finance, which may have access to sensitive financial information, further emphasizing the need for urgent attention. The next step is to draft an acknowledgment message to the employee, informing them that their issue is being addressed and providing any necessary instructions or reassurances.",
+    "confidence": 0.9,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I'm calling lookup_knowledge_base to search for known phishing attacks or security incidents related to payroll providers, as the email in question has raised suspicions of a potential security threat.\n\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "security_incident",
+          "query": "phishing attack payroll provider"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "phishing attack payroll provider",
+          "category": "security_incident",
+          "matches": [
+            {
+              "id": "kb-013",
+              "title": "Suspected phishing email",
+              "category": "security_incident",
+              "solution": "Do not click any links. Quarantine the message across all mailboxes it was sent to, block the sender domain, and notify security if any recipient clicked the link or entered credentials.",
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "security_incident",
+          "description": "phishing email from payroll provider"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "phishing email from payroll provider",
+          "category": "security_incident",
+          "matches": [
+            {
+              "id": "t-1009",
+              "category": "security_incident",
+              "summary": "Employee reported clicking a link in an email that looked like it was from payroll.",
+              "resolution": "Quarantined the email org-wide, forced password reset and session revoke for the employee, no evidence of further compromise.",
+              "resolved_in_minutes": 25,
+              "relevance": 3
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 6,
+        "type": "decision",
+        "content": {
+          "category": "security_incident",
+          "priority": "P0",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The ticket describes a suspected phishing email that appears to be from the payroll provider, which is a critical security incident. The lookup_knowledge_base and search_similar_tickets results confirm that this is a known issue and provide guidance on how to handle it. Given the potential risk to the organization, this incident should be treated as a P0 priority. The employee's department is Finance, which may have access to sensitive financial information, further emphasizing the need for urgent attention. The next step is to draft an acknowledgment message to the employee, informing them that their issue is being addressed and providing any necessary instructions or reassurances.",
+          "confidence": 0.9
+        }
+      }
+    ]
+  }
+}

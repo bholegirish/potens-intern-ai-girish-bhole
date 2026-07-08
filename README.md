@@ -74,6 +74,8 @@ npm run baseline
 
 Runs the same 12 examples through [`src/agent/baselineClassifier.js`](src/agent/baselineClassifier.js) — a single prompt, single completion, **no tools, no KB, no ticket history** — and reports category/priority agreement against the tool-calling agent in `examples/outputs/_baseline_comparison.json`. This is meant to make visible what real tool calling buys you versus a prompt that just guesses from the categories list.
 
+**Known limitation:** a full run makes ~24 Groq calls (agent + baseline, per ticket) on top of the 12 already spent generating `examples/outputs/`. On the free tier this can exhaust the **daily** token cap (100,000 TPD, separate from the 12,000 TPM per-minute cap), not just the per-minute one — this happened during development after 3 of 12 comparisons completed (all three agreed with the tool-calling agent). If you hit a `429` with `code: rate_limit_exceeded` and a multi-minute `retry-after`, that's the daily cap, not a bug — wait for it to reset or swap in a fresh `GROQ_API_KEY`, then rerun `npm run baseline`.
+
 ## Design decisions
 
 - **Groq over other free-tier providers:** fast enough that the tool-calling loop (up to 6 round trips) stays interactive, and its API is OpenAI-compatible so the same code would port to OpenAI/other providers with a client swap.
@@ -84,10 +86,11 @@ Runs the same 12 examples through [`src/agent/baselineClassifier.js`](src/agent/
 ## What's unfinished / what I'd build next
 
 - No persistence beyond the escalation log — a real system would write triaged tickets to a database, not return them and forget them.
-- No retries/backoff on Groq API failures (rate limits, transient errors) — currently a single attempt per completion call.
+- No retries/backoff on Groq API failures (rate limits, transient errors) — currently a single attempt per completion call. In practice, the free tier's daily token cap (see Baseline comparison above) means retrying immediately wouldn't help anyway; a production version would need a queue with much longer backoff, not tighter retries.
 - No reranking or embedding-based search in the KB/ticket tools — keyword overlap is enough to demonstrate real tool calling in 24 hours, but a production version should use embeddings for recall on paraphrased tickets.
 - The Streamlit tree-visualization stretch goal was not attempted — the `trace` array is fully present in the API response, but there's no UI rendering it as a tree.
-- Confidence-based escalation is prompted for, not enforced in code — the model decides whether to escalate; a stricter version would force escalation below a hard-coded confidence threshold regardless of what the model chooses.
+- Escalation trigger (whether to escalate at all) is prompted for, not enforced by a hard-coded confidence threshold — the model decides based on the system prompt's instructions. What *is* enforced in code (`src/agent/triageAgent.js`): once the model has actually called `escalate_to_human`, the returned `next_tool` is forced to `"escalate_to_human"` regardless of what the model's final JSON claims, so the reported decision can't contradict the tool calls that actually happened. This was caught by testing the escalation path live — the model's first draft of this feature reported `next_tool: "draft_acknowledgment"` immediately after calling `escalate_to_human`.
+- The full baseline comparison (`npm run baseline`) only got through 3/12 tickets before hitting the free-tier daily token cap; the script is complete and correct, it just needs a quota reset or a second API key to finish the run.
 
 ## AI Use Log
 

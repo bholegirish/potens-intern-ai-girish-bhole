@@ -1,0 +1,99 @@
+{
+  "input": {
+    "id": "ex-05",
+    "text": "Antivirus just popped up saying it detected ransomware-like behavior on my machine and my files look like they're being renamed with weird extensions.",
+    "metadata": {
+      "department": "HR"
+    }
+  },
+  "output": {
+    "category": "security_incident",
+    "priority": "P0",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The ticket describes a potential ransomware infection with active file renaming, which is a critical security incident. The lookup_knowledge_base and search_similar_tickets results confirm that immediate action is necessary to prevent further damage. The matches from search_similar_tickets show that similar incidents have been handled with high priority and quick resolution, supporting the P0 priority assignment. I am confident in this decision because the symptoms described are unmistakable signs of a security incident that requires immediate attention.",
+    "confidence": 0.99,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I'm calling lookup_knowledge_base because the ticket describes a potential security incident with ransomware-like behavior and file renaming, which requires immediate attention and verification against known security threats.\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "security_incident",
+          "query": "ransomware-like behavior file renaming"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "ransomware-like behavior file renaming",
+          "category": "security_incident",
+          "matches": [
+            {
+              "id": "kb-014",
+              "title": "Possible malware infection",
+              "category": "security_incident",
+              "solution": "Immediately disconnect the device from the network (do not power off, to preserve forensic state), and hand off to the security team for isolation and scanning.",
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "security_incident",
+          "description": "Antivirus detected ransomware-like behavior and files are being renamed with weird extensions"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "Antivirus detected ransomware-like behavior and files are being renamed with weird extensions",
+          "category": "security_incident",
+          "matches": [
+            {
+              "id": "t-1010",
+              "category": "security_incident",
+              "summary": "Antivirus flagged a workstation for ransomware-like file encryption behavior.",
+              "resolution": "Isolated the device from the network immediately, security team confirmed and wiped/reimaged the machine.",
+              "resolved_in_minutes": 15,
+              "relevance": 5
+            },
+            {
+              "id": "t-1009",
+              "category": "security_incident",
+              "summary": "Employee reported clicking a link in an email that looked like it was from payroll.",
+              "resolution": "Quarantined the email org-wide, forced password reset and session revoke for the employee, no evidence of further compromise.",
+              "resolved_in_minutes": 25,
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 6,
+        "type": "decision",
+        "content": {
+          "category": "security_incident",
+          "priority": "P0",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The ticket describes a potential ransomware infection with active file renaming, which is a critical security incident. The lookup_knowledge_base and search_similar_tickets results confirm that immediate action is necessary to prevent further damage. The matches from search_similar_tickets show that similar incidents have been handled with high priority and quick resolution, supporting the P0 priority assignment. I am confident in this decision because the symptoms described are unmistakable signs of a security incident that requires immediate attention.",
+          "confidence": 0.99
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ex-01",
+    "category": "access_account",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9
+  },
+  {
+    "id": "ex-02",
+    "category": "hardware",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9
+  },
+  {
+    "id": "ex-03",
+    "category": "network_connectivity",
+    "priority": "P0",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9
+  },
+  {
+    "id": "ex-04",
+    "category": "security_incident",
+    "priority": "P0",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9
+  },
+  {
+    "id": "ex-05",
+    "category": "security_incident",
+    "priority": "P0",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.99
+  },
+  {
+    "id": "ex-06",
+    "category": "access_account",
+    "priority": "P2",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.8
+  },
+  {
+    "id": "ex-07",
+    "category": "software_application",
+    "priority": "P2",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.8
+  },
+  {
+    "id": "ex-08",
+    "category": "network_connectivity",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.8
+  },
+  {
+    "id": "ex-09",
+    "category": "software_application",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9
+  },
+  {
+    "id": "ex-10",
+    "category": "general_inquiry",
+    "priority": "P2",
+    "next_tool": "escalate_to_human",
+    "confidence": 0
+  },
+  {
+    "id": "ex-11",
+    "category": "hardware",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.8
+  },
+  {
+    "id": "ex-12",
+    "category": "access_account",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9
+  }
+]

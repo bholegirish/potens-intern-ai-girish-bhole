@@ -1,0 +1,96 @@
+{
+  "input": {
+    "id": "ex-10",
+    "text": "something is wrong with the thing, it doesn't work like before",
+    "metadata": {}
+  },
+  "output": {
+    "category": "general_inquiry",
+    "priority": "P2",
+    "next_tool": "escalate_to_human",
+    "reasoning": "The ticket text is too vague to determine the category or priority, so I escalated it to a human reviewer for further evaluation.",
+    "confidence": 0,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I'm calling search_similar_tickets because the ticket description is very vague and doesn't provide enough information to determine the category or priority, so I need to search for similar incidents to gather more context.\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "description": "something is wrong with the thing, it doesn't work like before"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "something is wrong with the thing, it doesn't work like before",
+          "category": null,
+          "matches": [
+            {
+              "id": "t-1015",
+              "category": "access_account",
+              "summary": "User lost their phone with the authenticator app and couldn't complete MFA.",
+              "resolution": "Verified identity via backup email, issued temporary bypass code, user re-enrolled a new device.",
+              "resolved_in_minutes": 20,
+              "relevance": 4
+            },
+            {
+              "id": "t-1009",
+              "category": "security_incident",
+              "summary": "Employee reported clicking a link in an email that looked like it was from payroll.",
+              "resolution": "Quarantined the email org-wide, forced password reset and session revoke for the employee, no evidence of further compromise.",
+              "resolved_in_minutes": 25,
+              "relevance": 3
+            },
+            {
+              "id": "t-1010",
+              "category": "security_incident",
+              "summary": "Antivirus flagged a workstation for ransomware-like file encryption behavior.",
+              "resolution": "Isolated the device from the network immediately, security team confirmed and wiped/reimaged the machine.",
+              "resolved_in_minutes": 15,
+              "relevance": 3
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "escalate_to_human",
+        "args": {
+          "confidence": 0,
+          "reason": "The ticket text is too vague to determine the category or priority.",
+          "ticketSummary": "something is wrong with the thing, it doesn't work like before"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "escalate_to_human",
+        "result": {
+          "escalated": true,
+          "escalation_id": "esc-_YQMaAuF",
+          "message": "A human reviewer has been notified and will review this ticket before any automated action is taken."
+        }
+      },
+      {
+        "step": 6,
+        "type": "decision",
+        "content": {
+          "category": "general_inquiry",
+          "priority": "P2",
+          "next_tool": "escalate_to_human",
+          "reasoning": "The ticket text is too vague to determine the category or priority, so I escalated it to a human reviewer for further evaluation.",
+          "confidence": 0
+        }
+      }
+    ]
+  }
+}

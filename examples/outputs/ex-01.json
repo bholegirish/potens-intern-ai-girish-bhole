@@ -1,0 +1,92 @@
+{
+  "input": {
+    "id": "ex-01",
+    "text": "I can't log into my email this morning, it says my account is locked after too many failed attempts. I have a client call in 10 minutes!",
+    "metadata": {
+      "department": "Sales",
+      "submitted_at": "2026-07-08T08:50:00Z"
+    }
+  },
+  "output": {
+    "category": "access_account",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "reasoning": "The ticket is about an account lockout after too many failed login attempts, which is a high-priority issue given the user has a client call in 10 minutes. The knowledge base and similar tickets both suggest that manual intervention by an admin is required to unlock the account, which aligns with the high priority. The user's urgency and the impact on their work justify a P1 priority.",
+    "confidence": 0.9,
+    "trace": [
+      {
+        "step": 1,
+        "type": "thought",
+        "content": "I'm calling lookup_knowledge_base because the user is experiencing an account lockout issue due to too many failed login attempts and I want to find a standard solution for this common problem.\n"
+      },
+      {
+        "step": 2,
+        "type": "tool_call",
+        "tool": "lookup_knowledge_base",
+        "args": {
+          "category": "access_account",
+          "query": "account locked after too many failed attempts"
+        }
+      },
+      {
+        "step": 3,
+        "type": "tool_result",
+        "tool": "lookup_knowledge_base",
+        "result": {
+          "query": "account locked after too many failed attempts",
+          "category": "access_account",
+          "matches": [
+            {
+              "id": "kb-001",
+              "title": "Reset a forgotten password",
+              "category": "access_account",
+              "solution": "Direct the user to the self-service portal at /reset-password. If the account is locked after 5 failed attempts, an admin must unlock it manually in the IAM console before a reset link will send.",
+              "relevance": 1
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 4,
+        "type": "tool_call",
+        "tool": "search_similar_tickets",
+        "args": {
+          "category": "access_account",
+          "description": "account locked after too many failed attempts"
+        }
+      },
+      {
+        "step": 5,
+        "type": "tool_result",
+        "tool": "search_similar_tickets",
+        "result": {
+          "description": "account locked after too many failed attempts",
+          "category": "access_account",
+          "matches": [
+            {
+              "id": "t-1001",
+              "category": "access_account",
+              "summary": "User locked out after too many failed login attempts before a client demo.",
+              "resolution": "Manually unlocked the account in IAM console and forced a password reset.",
+              "resolved_in_minutes": 12,
+              "relevance": 6
+            }
+          ],
+          "found": true
+        }
+      },
+      {
+        "step": 6,
+        "type": "decision",
+        "content": {
+          "category": "access_account",
+          "priority": "P1",
+          "next_tool": "draft_acknowledgment",
+          "reasoning": "The ticket is about an account lockout after too many failed login attempts, which is a high-priority issue given the user has a client call in 10 minutes. The knowledge base and similar tickets both suggest that manual intervention by an admin is required to unlock the account, which aligns with the high priority. The user's urgency and the impact on their work justify a P1 priority.",
+          "confidence": 0.9
+        }
+      }
+    ]
+  }
+}
